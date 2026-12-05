@@ -1,15 +1,11 @@
-WITH fullmoon_reviews AS (
+WITH mart_fullmoon_reviews AS (
     SELECT * FROM {{ ref('mart_fullmoon_reviews') }}
 )
-SELECT
+
+SELECT 
     is_full_moon,
-    review_sentiment,
-    COUNT(*) as reviews
-FROM
-    fullmoon_reviews
-GROUP BY
-    is_full_moon,
-    review_sentiment
-ORDER BY
-    is_full_moon,
-    review_sentiment
+    review_sentiment, 
+    COUNT(*) AS reviews
+FROM mart_fullmoon_reviews
+GROUP BY is_full_moon,review_sentiment
+ORDER BY is_full_moon,review_sentiment
