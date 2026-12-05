@@ -93,7 +93,7 @@ models:
           arguments:
             compare_model: source('airbnb', 'listings')
     columns:
-      - name: price_usd
+      - name: price
         tests:
           - dbt_expectations.expect_column_values_to_be_of_type:
               arguments:
